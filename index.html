@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mesero POS</title>
+
+
+<style>
+
+
+body{
+  font-family: Arial;
+  background:#0f0f0f;
+  color:#fff;
+  margin:0;
+}
+
+header{
+  background:#111;
+  padding:15px;
+  border-bottom:2px solid #00ff99;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+h1{margin:0;font-size:20px}
+
+.container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  padding:15px;
+}
+
+.box{
+  background:#1c1c1c;
+  padding:15px;
+  border-radius:10px;
+}
+
+button{
+  background:#00ff99;
+  border:none;
+  padding:10px;
+  margin:5px;
+  cursor:pointer;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#00cc77;
+}
+
+input,select{
+  padding:10px;
+  margin:5px;
+  width:100%;
+  border:none;
+  border-radius:5px;
+}
+
+.card{
+  background:#222;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍽️ MESERO POS</h1>
+  <div id="userInfo"></div>
+</header>
+
+<div class="container">
+
+<!-- 📦 PRODUCTOS -->
+<div class="box">
+  <h2>📦 Productos</h2>
+  <div id="products"></div>
+</div>
+
+<!-- 🛒 CARRITO -->
+<div class="box">
+  <h2>🛒 Carrito</h2>
+  <div id="cart"></div>
+  <button onclick="send()">Enviar Pedido</button>
+</div>
+
+<!-- 🪑 DATOS -->
+<div class="box">
+  <h2>🪑 Datos del pedido</h2>
+
+  <input id="mesa" placeholder="Número de mesa">
+
+  <select id="tipo">
+    <option value="consumidor">Consumidor final</option>
+    <option value="factura">Factura</option>
+  </select>
+
+  <input id="doc" placeholder="Cédula o RUC (opcional)">
+</div>
+
+<!-- 📋 PEDIDOS -->
+<div class="box">
+  <h2>📋 Pedidos</h2>
+  <div id="orders"></div>
+</div>
+
+</div>
+<script type="module" src="mesero.js"></script>
+</body>
+</html>
